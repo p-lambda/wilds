@@ -234,8 +234,10 @@ In `examples/`, we provide a set of scripts that can be used to train models on 
 ```bash
 python examples/run_expt.py --dataset iwildcam --algorithm ERM --root_dir data
 python examples/run_expt.py --dataset civilcomments --algorithm groupDRO --root_dir data
-python examples/run_expt.py --dataset fmow --algorithm DANN --unlabeled_split test_unlabeled --root_dir data
+python examples/run_expt.py --dataset fmow --algorithm DANN --unlabeled_split test_unlabeled --unlabeled_n_groups_per_batch 2 --root_dir data
 ```
+
+The fMoW DANN example uses two unlabeled groups per batch because the `test_unlabeled` split contains only two years under the official split scheme. DANN samples distinct year groups.
 
 The scripts are configured to use the default models and reasonable hyperparameters. Training configurations are in [`examples/configs`](examples/configs), including dataset-specific settings in [`examples/configs/datasets.py`](examples/configs/datasets.py).
 
